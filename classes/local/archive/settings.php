@@ -30,7 +30,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 class settings {
     /** Default delegated Workspace user for domain-wide delegation. */
-    public const DEFAULT_DELEGATED_USER = 'extranet@oca.ac.uk';
+    public const DEFAULT_DELEGATED_USER = 'example@domain.com';
 
     /** Soft cap on archive file size (500 MB). */
     public const MAX_BYTES_CAP = 524288000;

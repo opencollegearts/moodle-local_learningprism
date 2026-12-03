@@ -199,27 +199,20 @@ class manager {
     }
 
     /**
-     * Formats available to a user in a course (gates student audio).
+     * Formats available to a user in a course.
+     *
+     * Shared (staff-generated) audio stays listed so students can download it
+     * even when "Allow students to request audio" is off. That setting only
+     * gates personal audio copies via {@see self::supports_personal()}.
      *
      * @param int $courseid
-     * @param int $userid
+     * @param int $userid Unused; kept for call-site compatibility
      * @return string[]
      */
     public static function enabled_formats_for_user(int $courseid, int $userid): array {
-        $formats = self::enabled_formats();
-        if (!in_array(self::FORMAT_AUDIO, $formats, true)) {
-            return $formats;
-        }
-        $context = \context_course::instance($courseid);
-        if (has_capability('local/learningprism:manage', $context, $userid)) {
-            return $formats;
-        }
-        if (self::course_allows_student_audio($courseid)) {
-            return $formats;
-        }
-        return array_values(array_filter($formats, static function(string $format): bool {
-            return $format !== self::FORMAT_AUDIO;
-        }));
+        // $courseid / $userid retained for call-site compatibility; personal audio
+        // gating is handled by supports_personal(), not by hiding the format.
+        return self::enabled_formats();
     }
 
     /**

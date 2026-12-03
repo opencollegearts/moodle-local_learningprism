@@ -364,7 +364,7 @@ Refresh **deletes and recreates** the course folder, then re-applies sharing.
 ### What you need
 
 1. A Google Cloud **service account** JSON key (you can reuse the TTS JSON or paste a dedicated archive JSON).
-2. Google Workspace **domain-wide delegation** for that service account’s **Client ID**, allowed to impersonate the delegated user (default `extranet@oca.ac.uk`), with scopes:
+2. Google Workspace **domain-wide delegation** for that service account’s **Client ID**, allowed to impersonate the delegated user (default `example@domain.com`), with scopes:
    - `https://www.googleapis.com/auth/drive` (required)
    - `https://www.googleapis.com/auth/admin.directory.group` (for **Google Group (create if missing)**)
    - `https://www.googleapis.com/auth/admin.directory.group.member` (to add/remove enrolled users in that group)
@@ -382,7 +382,7 @@ Created groups are locked so only **members** (plus owners/managers) can post, v
 
 1. Tick **Enable Google Drive archive**.
 2. Optionally paste **Archive service account JSON** (otherwise the TTS JSON is reused).
-3. Set **Delegated Workspace user** (default `extranet@oca.ac.uk`).
+3. Set **Delegated Workspace user** (default `example@domain.com`).
 4. Optionally set a **Parent Drive folder ID**.
 5. Save.
 

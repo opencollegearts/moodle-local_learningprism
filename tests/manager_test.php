@@ -70,4 +70,28 @@ class manager_test extends \advanced_testcase {
         $this->assertContains('scorm', manager::supported_modules());
         $this->assertContains('book', manager::supported_modules());
     }
+
+    /**
+     * Students still see shared audio when personal audio requests are disabled.
+     */
+    public function test_student_sees_shared_audio_when_personal_disallowed(): void {
+        $this->resetAfterTest();
+        set_config('enable', 1, 'local_learningprism');
+        set_config('enabledocx', 1, 'local_learningprism');
+        set_config('enablepdf', 0, 'local_learningprism');
+        set_config('enableepub', 0, 'local_learningprism');
+        set_config('enableaudio', 1, 'local_learningprism');
+
+        $course = $this->getDataGenerator()->create_course();
+        $student = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        manager::save_course_settings($course->id, [
+            'enabled' => 1,
+            'allowstudentaudio' => 0,
+        ]);
+
+        $formats = manager::enabled_formats_for_user($course->id, (int) $student->id);
+        $this->assertContains(manager::FORMAT_AUDIO, $formats);
+        $this->assertFalse(manager::supports_personal(manager::FORMAT_AUDIO, $course->id));
+        $this->assertTrue(manager::supports_personal(manager::FORMAT_DOCX, $course->id));
+    }
 }

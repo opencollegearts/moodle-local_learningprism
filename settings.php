@@ -336,7 +336,7 @@ if ($hassiteconfig) {
         'local_learningprism/archivedelegateduser',
         get_string('settings:archivedelegateduser', 'local_learningprism'),
         get_string('settings:archivedelegateduser_desc', 'local_learningprism'),
-        'extranet@oca.ac.uk',
+        'example@domain.com',
         PARAM_EMAIL
     ));
 
